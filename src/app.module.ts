@@ -6,6 +6,7 @@ import { APP_PIPE } from '@nestjs/core';
 import { ZodValidationPipe } from 'nestjs-zod';
 import { getDatabaseConfig } from './config/database.config';
 import { EmpresasModule } from './empresas/empresas.module';
+import { ProspectosModule } from './prospectos/prospectos.module';
 
 @Module({
   providers: [
@@ -25,7 +26,8 @@ import { EmpresasModule } from './empresas/empresas.module';
       useFactory: (configService: ConfigService) => getDatabaseConfig(configService)
     }),
     //Regitra la carpetas
-    EmpresasModule
+    EmpresasModule,
+    ProspectosModule
   ],
 
 })

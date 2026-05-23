@@ -1,9 +1,11 @@
+import { Prospecto } from '@/prospectos/entities/prospecto.entity';
 import {
-    Column,
-    CreateDateColumn,
-    Entity,
-    PrimaryGeneratedColumn,
-    UpdateDateColumn
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm';
 
 export enum Tier {
@@ -29,12 +31,17 @@ export class Empresa {
   @Column({ name: 'numero_empleados' })
   numeroEmpleados!: number;
 
+  //Relacion con los prospectos
+  @OneToMany(() => Prospecto, (prospecto) => prospecto.empresa)
+  prospectos!: Prospecto[];
+
   @Column({
     type: 'enum',
     enum: Tier,
     default: Tier.SMB,
   })
   tier!: Tier;
+
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;

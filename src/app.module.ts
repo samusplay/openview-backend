@@ -1,11 +1,21 @@
 import { Logger, Module, OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+
+import { APP_PIPE } from '@nestjs/core';
+import { ZodValidationPipe } from 'nestjs-zod';
 import { getDatabaseConfig } from './config/database.config';
+import { EmpresasModule } from './empresas/empresas.module';
 
 @Module({
+  providers: [
+    {
+      //para qye zod valide todos los endpoints
+      provide: APP_PIPE,
+      useClass: ZodValidationPipe
+    }
+
+  ],
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
@@ -13,10 +23,11 @@ import { getDatabaseConfig } from './config/database.config';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => getDatabaseConfig(configService)
-    })
+    }),
+    //Regitra la carpetas
+    EmpresasModule
   ],
-  controllers: [AppController],
-  providers: [AppService],
+
 })
 export class AppModule implements OnModuleInit {
   private readonly logger = new Logger('Database');

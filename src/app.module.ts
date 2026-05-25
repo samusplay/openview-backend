@@ -3,9 +3,11 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { APP_PIPE } from '@nestjs/core';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ZodValidationPipe } from 'nestjs-zod';
 import { getDatabaseConfig } from './config/database.config';
 import { EmpresasModule } from './empresas/empresas.module';
+import { EventosTrackingModule } from './eventos-tracking/eventos-tracking.module';
 import { ProspectosModule } from './prospectos/prospectos.module';
 import { TrialsModule } from './trials/trials.module';
 
@@ -26,10 +28,12 @@ import { TrialsModule } from './trials/trials.module';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => getDatabaseConfig(configService)
     }),
+     EventEmitterModule.forRoot(),
     //Regitra la carpetas
     EmpresasModule,
     ProspectosModule,
-    TrialsModule
+    TrialsModule,
+    EventosTrackingModule,
   ],
 
 })

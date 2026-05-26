@@ -10,6 +10,7 @@ import { EmpresasModule } from './empresas/empresas.module';
 import { EventosTrackingModule } from './eventos-tracking/eventos-tracking.module';
 import { ProspectosModule } from './prospectos/prospectos.module';
 import { TrialsModule } from './trials/trials.module';
+import { LeadsScoringModule } from './leads-scoring/leads-scoring.module';
 
 @Module({
   providers: [
@@ -34,6 +35,7 @@ import { TrialsModule } from './trials/trials.module';
     ProspectosModule,
     TrialsModule,
     EventosTrackingModule,
+    LeadsScoringModule,
   ],
 
 })

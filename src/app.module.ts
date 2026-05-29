@@ -14,6 +14,11 @@ import { LeadsScoringModule } from './leads-scoring/leads-scoring.module';
 import { ProspectosModule } from './prospectos/prospectos.module';
 import { TrialsModule } from './trials/trials.module';
 import { VendedoresModule } from './vendedores/vendedores.module';
+import { CampanasModule } from './campanas/campanas.module';
+import { InteraccionesCrmModule } from './interacciones-crm/interacciones-crm.module';
+import { OrdenesCompraModule } from './ordenes-compra/ordenes-compra.module';
+import { PagosModule } from './pagos/pagos.module';
+import { LicenciasModule } from './licencias/licencias.module';
 
 @Module({
   providers: [
@@ -42,6 +47,11 @@ import { VendedoresModule } from './vendedores/vendedores.module';
     LeadsScoringModule,
     VendedoresModule,
     AlertasVentasModule,
+    CampanasModule,
+    InteraccionesCrmModule,
+    OrdenesCompraModule,
+    PagosModule,
+    LicenciasModule,
   ],
 
 })

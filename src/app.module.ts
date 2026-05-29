@@ -1,3 +1,4 @@
+import { AlertasVentasModule } from './alertas-ventas/alertas-ventas.module';
 import { Logger, Module, OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -23,6 +24,7 @@ import { VendedoresModule } from './vendedores/vendedores.module';
 
   ],
   imports: [
+    AlertasVentasModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),

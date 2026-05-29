@@ -21,13 +21,29 @@ export class LicenciasService {
        LIMIT 1`,
       [prospectoId],
     );
-
     if (!resultado.length) {
-      throw new NotFoundException(
-        `No existe licencia activa para el prospecto ${prospectoId}`,
-      );
+      throw new NotFoundException(`Sin licencia para prospecto ${prospectoId}`);
     }
-
     return resultado[0];
+  }
+
+  // Vista 1 — Prospectos calientes
+  async prospectoCalientes() {
+    return this.dataSource.query('SELECT * FROM v_prospectos_calientes');
+  }
+
+  // Vista 2 — Resumen por vendedor
+  async resumenVendedores() {
+    return this.dataSource.query('SELECT * FROM v_resumen_vendedor');
+  }
+
+  // Vista 3 — Licencias activas
+  async licenciasActivas() {
+    return this.dataSource.query('SELECT * FROM v_licencias_activas');
+  }
+
+  // Vista 4 — Funnel de conversión
+  async funnelConversion() {
+    return this.dataSource.query('SELECT * FROM v_funnel_conversion');
   }
 }

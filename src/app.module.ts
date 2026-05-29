@@ -4,15 +4,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { APP_PIPE } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ZodValidationPipe } from 'nestjs-zod';
+import { AlertasVentasModule } from './alertas-ventas/alertas-ventas.module';
 import { getDatabaseConfig } from './config/database.config';
 import { EmpresasModule } from './empresas/empresas.module';
 import { EventosTrackingModule } from './eventos-tracking/eventos-tracking.module';
+import { LeadsScoringModule } from './leads-scoring/leads-scoring.module';
 import { ProspectosModule } from './prospectos/prospectos.module';
 import { TrialsModule } from './trials/trials.module';
-import { LeadsScoringModule } from './leads-scoring/leads-scoring.module';
 import { VendedoresModule } from './vendedores/vendedores.module';
-import { AlertasVentasModule } from './alertas-ventas/alertas-ventas.module';
 
 @Module({
   providers: [
@@ -32,6 +33,7 @@ import { AlertasVentasModule } from './alertas-ventas/alertas-ventas.module';
       useFactory: (configService: ConfigService) => getDatabaseConfig(configService)
     }),
      EventEmitterModule.forRoot(),
+     ScheduleModule.forRoot(),
     //Regitra la carpetas
     EmpresasModule,
     ProspectosModule,

@@ -59,11 +59,13 @@ export class AlertasVentasController {
   private mapAlerta(a: AlertaVenta) {
     return {
       id: a.id,
+      tipo: a.tipo,
       prospectoId: a.prospectoId,
       prospectoNombre: a.prospecto?.nombre,
       vendedorId: a.vendedorId,
       vendedorNombre: a.vendedor?.nombre,
       scoreDisparador: a.scoreDisparador,
+      diasRestantes: a.diasRestantes,
       estado: a.estado,
       notas: a.notas,
       createdAt: a.createdAt,

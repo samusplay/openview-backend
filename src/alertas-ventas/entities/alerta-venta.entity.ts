@@ -17,6 +17,11 @@ export enum EstadoAlerta {
   CERRADO_PERDIDO = 'Cerrado_Perdido',
 }
 
+export enum TipoAlerta {
+  SCORE_CALIENTE = 'Score_Caliente',
+  TRIAL_VENCIMIENTO = 'Trial_Vencimiento',
+}
+
 @Entity('alertas_ventas')
 export class AlertaVenta {
   @PrimaryGeneratedColumn('uuid')
@@ -36,21 +41,31 @@ export class AlertaVenta {
   @JoinColumn({ name: 'vendedor_id' })
   vendedor !: Vendedor;
 
-  @Column({ name: 'score_disparador', type: 'int' })
-  scoreDisparador !: number;
+  @Column({
+    type: 'enum',
+    enum: TipoAlerta,
+    default: TipoAlerta.SCORE_CALIENTE,
+  })
+  tipo !: TipoAlerta;
+
+  @Column({ name: 'score_disparador', type: 'int', nullable: true })
+  scoreDisparador !: number | null;
+
+  @Column({ name: 'dias_restantes', type: 'int', nullable: true })
+  diasRestantes !: number | null;
 
   @Column({
     type: 'enum',
     enum: EstadoAlerta,
     default: EstadoAlerta.PENDIENTE,
   })
-  estado !: EstadoAlerta;
+  estado!: EstadoAlerta;
 
   @Column({ type: 'text', nullable: true })
-  notas !: string | null;
+  notas!: string | null;
 
   @CreateDateColumn({ name: 'created_at' })
-  createdAt !: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt !: Date;

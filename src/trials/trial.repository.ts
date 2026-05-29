@@ -1,7 +1,7 @@
 import {
-    BadRequestException,
-    Injectable,
-    NotFoundException,
+  BadRequestException,
+  Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -14,7 +14,7 @@ export class TrialRepository {
   constructor(
     @InjectRepository(Trial)
     private readonly repo: Repository<Trial>,
-  ) {}
+  ) { }
 
   async create(dto: CreateTrialDto): Promise<Trial> {
     const trialActivo = await this.repo.findOne({
@@ -72,5 +72,19 @@ export class TrialRepository {
 
     trial.estado = dto.estado as unknown as EstadoTrial;
     return await this.repo.save(trial);
+  }
+
+  //metodos nuevos hu07
+  async findActivosPorVencer(diasMaximos: number): Promise<Trial[]> {
+    const hoy = new Date();
+    const limite = new Date();
+    limite.setDate(hoy.getDate() + diasMaximos);
+
+    return this.repo
+      .createQueryBuilder('t')
+      .where('t.estado = :estado', { estado: 'Activo' })
+      .andWhere('t.fecha_vencimiento <= :limite', { limite })
+      .andWhere('t.fecha_vencimiento >= :hoy', { hoy })
+      .getMany();
   }
 }

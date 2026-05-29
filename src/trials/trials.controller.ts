@@ -10,12 +10,16 @@ import {
 import { CreateTrialDto } from './dto/create-trial.dto';
 import { ResponseTrialDto } from './dto/response-trial.dto';
 import { UpdateTrialDto } from './dto/update-trial.dto';
+import { TrialsCronService } from './trials-cron.service';
 import { TrialsService } from './trials.service';
 
 
 @Controller('trials')
 export class TrialsController {
-  constructor(private readonly trialsService: TrialsService) {}
+  constructor(
+    private readonly trialsService: TrialsService,
+    private readonly trialsCronService: TrialsCronService,
+  ) { }
 
   @Post()
   async create(@Body() dto: CreateTrialDto): Promise<ResponseTrialDto> {
@@ -69,4 +73,15 @@ export class TrialsController {
       },
     };
   }
+
+  //Endpoint Prueba alertas
+  @Post('check-vencimientos')
+  async checkVencimientos() {
+    const resultado = await this.trialsCronService.checkVencimientos();
+    return {
+      message: 'Verificación de vencimientos ejecutada manualmente',
+      data: resultado,
+    };
+  }
+
 }

@@ -47,4 +47,11 @@ export class ProspectoRepository {
     async findByEmail(email: string): Promise<Prospecto | null> {
         return await this.repo.findOne({ where: { email } });
     }
+
+    async findByIdConEmpresa(id: string): Promise<Prospecto | null> {
+        return this.repo.findOne({
+            where: { id },
+            relations: ['empresa'],
+        });
+    }
 }

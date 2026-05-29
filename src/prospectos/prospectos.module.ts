@@ -9,6 +9,6 @@ import { ProspectosService } from './prospectos.service';
   imports: [TypeOrmModule.forFeature([Prospecto])],
   controllers: [ProspectosController],
   providers: [ProspectosService, ProspectoRepository],
-  exports: [TypeOrmModule],
+  exports: [TypeOrmModule,ProspectoRepository],
 })
 export class ProspectosModule { }

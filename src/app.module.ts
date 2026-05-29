@@ -12,6 +12,7 @@ import { ProspectosModule } from './prospectos/prospectos.module';
 import { TrialsModule } from './trials/trials.module';
 import { LeadsScoringModule } from './leads-scoring/leads-scoring.module';
 import { VendedoresModule } from './vendedores/vendedores.module';
+import { AlertasVentasModule } from './alertas-ventas/alertas-ventas.module';
 
 @Module({
   providers: [
@@ -38,6 +39,7 @@ import { VendedoresModule } from './vendedores/vendedores.module';
     EventosTrackingModule,
     LeadsScoringModule,
     VendedoresModule,
+    AlertasVentasModule,
   ],
 
 })

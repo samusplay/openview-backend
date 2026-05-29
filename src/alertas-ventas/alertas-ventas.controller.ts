@@ -1,0 +1,73 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Query,
+} from '@nestjs/common';
+import { AlertasVentasService } from './alertas-ventas.service';
+import { ResponseAlertaDto } from './dto/response-alerta.dto';
+import { UpdateAlertaDto } from './dto/update-alerta.dto';
+import { AlertaVenta } from './entities/alerta-venta.entity';
+
+@Controller('alertas-ventas')
+export class AlertasVentasController {
+  constructor(private readonly alertasService: AlertasVentasService) {}
+
+  @Get()
+  async findAll(
+    @Query('vendedor_id') vendedorId?: string,
+  ): Promise<ResponseAlertaDto> {
+    const alertas = vendedorId
+      ? await this.alertasService.findByVendedor(vendedorId)
+      : await this.alertasService.findAll();
+
+    return {
+      message: vendedorId
+        ? 'Alertas del vendedor obtenidas exitosamente'
+        : 'Alertas obtenidas exitosamente',
+      data: alertas.map((a) => this.mapAlerta(a)),
+    };
+  }
+
+  @Get(':id')
+  async findById(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<ResponseAlertaDto> {
+    const alerta = await this.alertasService.findById(id);
+    return {
+      message: 'Alerta obtenida exitosamente',
+      data: this.mapAlerta(alerta),
+    };
+  }
+
+  @Patch(':id')
+  async actualizar(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateAlertaDto,
+  ): Promise<ResponseAlertaDto> {
+    const alerta = await this.alertasService.actualizar(id, dto);
+    return {
+      message: 'Alerta actualizada exitosamente',
+      data: this.mapAlerta(alerta),
+    };
+  }
+
+  // Helper para mapear la entity al formato de respuesta con nombres
+  private mapAlerta(a: AlertaVenta) {
+    return {
+      id: a.id,
+      prospectoId: a.prospectoId,
+      prospectoNombre: a.prospecto?.nombre,
+      vendedorId: a.vendedorId,
+      vendedorNombre: a.vendedor?.nombre,
+      scoreDisparador: a.scoreDisparador,
+      estado: a.estado,
+      notas: a.notas,
+      createdAt: a.createdAt,
+      updatedAt: a.updatedAt,
+    };
+  }
+}

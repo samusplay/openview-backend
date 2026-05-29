@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { EventoTracking, TipoEvento } from '../eventos-tracking/entities/evento-tracking.entity';
@@ -18,7 +18,8 @@ export class ScoringObserver {
     @InjectRepository(EventoTracking)
     private readonly eventoRepo: Repository<EventoTracking>,
     private readonly leadsScoringRepository: LeadsScoringRepository,
-  ) {}
+    private readonly eventEmitter: EventEmitter2,
+  ) { }
 
   @OnEvent('evento.creado')
   async handle(payload: EventoCreadoPayload): Promise<void> {
@@ -61,5 +62,14 @@ export class ScoringObserver {
       logins7d,
       featuresUsadas,
     );
+    const lead = await this.leadsScoringRepository.findByProspecto(prospectoId);
+    if (lead) {
+      this.eventEmitter.emit('score.actualizado', {
+        prospectoId,
+        scoreTotal: lead.scoreTotal,
+        nivel: lead.nivel,
+      });
+      console.log(`📢 Evento score.actualizado emitido: nivel=${lead.nivel}`);
+    }
   }
 }

@@ -55,13 +55,21 @@ export class AlertasVentasController {
     };
   }
 
-  // Helper para mapear la entity al formato de respuesta con nombres
   private mapAlerta(a: AlertaVenta) {
+    // Calculamos el nivel en base al score que disparó la alerta
+    const nivelCalculado = a.scoreDisparador && a.scoreDisparador >= 80 
+      ? 'Caliente' 
+      : a.scoreDisparador && a.scoreDisparador >= 50 
+        ? 'Tibio' 
+        : 'Frío';
+
     return {
       id: a.id,
       tipo: a.tipo,
       prospectoId: a.prospectoId,
       prospectoNombre: a.prospecto?.nombre,
+      empresaNombre: a.prospecto?.empresa?.nombre, 
+      nivel: nivelCalculado, 
       vendedorId: a.vendedorId,
       vendedorNombre: a.vendedor?.nombre,
       scoreDisparador: a.scoreDisparador,

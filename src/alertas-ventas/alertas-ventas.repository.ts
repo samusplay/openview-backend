@@ -18,21 +18,39 @@ export class AlertasVentasRepository {
     async findById(id: string): Promise<AlertaVenta | null> {
         return this.repo.findOne({
             where: { id },
-            relations: ['prospecto', 'vendedor'],
+            
+            relations: {
+                prospecto: {
+                    empresa: true,
+                },
+                vendedor: true,
+            },
         });
     }
 
     async findByVendedor(vendedorId: string): Promise<AlertaVenta[]> {
         return this.repo.find({
             where: { vendedorId },
-            relations: ['prospecto', 'vendedor'],
+           
+            relations: {
+                prospecto: {
+                    empresa: true,
+                },
+                vendedor: true,
+            },
             order: { scoreDisparador: 'DESC', createdAt: 'DESC' },
         });
     }
 
     async findAll(): Promise<AlertaVenta[]> {
         return this.repo.find({
-            relations: ['prospecto', 'vendedor'],
+            
+            relations: {
+                prospecto: {
+                    empresa: true,
+                },
+                vendedor: true,
+            },
             order: { createdAt: 'DESC' },
         });
     }
